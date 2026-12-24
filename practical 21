@@ -1,0 +1,38 @@
+
+# Experiment 21
+# Uncertain Reasoning Using Confidence Factors
+
+# Define rules with confidence values
+rules = {
+    ("fever", "cough"): ("Flu", 0.8),
+    ("headache",): ("Flu", 0.4),
+    ("sneezing",): ("Cold", 0.7)
+}
+
+# Get symptoms from user
+symptoms = input("Enter symptoms separated by spaces: ").lower().split()
+
+# Store confidence values
+confidence = {}
+
+# Apply rules
+for conditions, (conclusion, cf) in rules.items():
+
+    if all(condition in symptoms for condition in conditions):
+
+        if conclusion in confidence:
+            confidence[conclusion] = (
+                confidence[conclusion] +
+                cf * (1 - confidence[conclusion])
+            )
+        else:
+            confidence[conclusion] = cf
+
+# Display results
+print("\nDiagnosis with Confidence Values:")
+
+if confidence:
+    for disease, cf in confidence.items():
+        print(disease, "Confidence =", round(cf, 2))
+else:
+    print("No matching rules found.")
