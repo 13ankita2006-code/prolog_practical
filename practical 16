@@ -1,0 +1,64 @@
+
+# Experiment 16
+# Semantic Network and Forward Chaining
+
+# Represent knowledge using a dictionary
+semantic_network = {
+    "Dog": {"is_a": "Animal"},
+    "Animal": {"can": "Breathe"},
+    "Tommy": {"is_a": "Dog"}
+}
+
+# Initial facts
+facts = [
+    ("Tommy", "is_a", "Dog"),
+    ("Dog", "is_a", "Animal"),
+    ("Animal", "can", "Breathe")
+]
+
+# Rules for Forward Chaining
+rules = [
+    (("is_a", "Dog"), ("is_a", "Animal")),
+    (("is_a", "Animal"), ("can", "Breathe"))
+]
+
+# Forward Chaining function
+def forward_chaining(facts, rules):
+    new_facts = set(facts)
+
+    while True:
+        added = False
+
+        for fact in list(new_facts):
+            subject, relation, obj = fact
+
+            for rule in rules:
+                condition, conclusion = rule
+
+                if (relation, obj) == condition:
+                    new_fact = (subject, conclusion[0],
+                                conclusion[1])
+
+                    if new_fact not in new_facts:
+                        new_facts.add(new_fact)
+                        print("New Fact Inferred:", new_fact)
+                        added = True
+
+        if not added:
+            break
+
+    return new_facts
+
+
+# Display Semantic Network
+print("Semantic Network:")
+for node, relation in semantic_network.items():
+    print(node, "->", relation)
+
+# Apply Forward Chaining
+print("\nForward Chaining:")
+result = forward_chaining(facts, rules)
+
+print("\nFinal Knowledge Base:")
+for fact in sorted(result):
+    print(fact)
