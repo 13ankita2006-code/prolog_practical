@@ -1,0 +1,23 @@
+
+# Accuracy Calculation Using Confusion Matrix
+
+# Input confusion matrix values
+TP = int(input("Enter True Positive (TP): "))
+TN = int(input("Enter True Negative (TN): "))
+FP = int(input("Enter False Positive (FP): "))
+FN = int(input("Enter False Negative (FN): "))
+
+# Calculate total predictions
+total = TP + TN + FP + FN
+
+# Calculate accuracy
+if total > 0:
+    accuracy = (TP + TN) / total * 100
+    print("\nConfusion Matrix Evaluation")
+    print("True Positive:", TP)
+    print("True Negative:", TN)
+    print("False Positive:", FP)
+    print("False Negative:", FN)
+    print("Accuracy:", round(accuracy, 2), "%")
+else:
+    print("Invalid confusion matrix.")
