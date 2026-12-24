@@ -1,0 +1,31 @@
+
+# Experiment 19
+# Bayes' Theorem for Diagnostic Scenarios
+
+# Given probabilities
+P_D = 0.10       # Probability of disease
+P_Pos_D = 0.90   # Positive test given disease
+P_Pos_NoD = 0.05 # Positive test given no disease
+
+# Calculate probability of positive test
+P_Pos = (P_Pos_D * P_D) + (P_Pos_NoD * (1 - P_D))
+
+# Apply Bayes' Theorem
+P_D_Pos = (P_Pos_D * P_D) / P_Pos
+
+# Display results
+print("Bayes' Theorem - Medical Diagnosis")
+print("----------------------------------")
+
+print("Prior Probability of Disease:", P_D)
+print("Probability of Positive Test:", P_Pos)
+print("Posterior Probability of Disease:", round(P_D_Pos, 4))
+
+print("\nConditional Probability:")
+print("P(Positive | Disease) =", P_Pos_D)
+
+print("\nPosterior Probability:")
+print("P(Disease | Positive) =", round(P_D_Pos, 4))
+
+print("\nProbability of Disease after Positive Test:",
+      round(P_D_Pos * 100, 2), "%")
