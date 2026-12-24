@@ -1,0 +1,82 @@
+
+# Experiment 15
+# Resolution Principle and Unification in First Order Logic
+
+def unify(x, y, substitution):
+    if x == y:
+        return substitution
+
+    if x.islower():
+        substitution[x] = y
+        return substitution
+
+    if y.islower():
+        substitution[y] = x
+        return substitution
+
+    return None
+
+def apply_substitution(clause, substitution):
+    result = []
+    for literal in clause:
+        for var, value in substitution.items():
+            literal = literal.replace(var, value)
+        result.append(literal)
+    return result
+
+def resolve(clause1, clause2):
+    for literal1 in clause1:
+        for literal2 in clause2:
+
+            if literal1.startswith("~") and literal1[1:] == literal2:
+                return [l for l in clause1 if l != literal1] + \
+                       [l for l in clause2 if l != literal2]
+
+            if literal2.startswith("~") and literal2[1:] == literal1:
+                return [l for l in clause1 if l != literal1] + \
+                       [l for l in clause2 if l != literal2]
+
+    return None
+
+# Knowledge Base in CNF
+# All humans are mortal: ~Human(x) OR Mortal(x)
+# Socrates is human: Human(Socrates)
+
+kb = [
+    ["~Human(x)", "Mortal(x)"],
+    ["Human(Socrates)"]
+]
+
+# Negation of theorem:
+# Socrates is mortal -> ~Mortal(Socrates)
+
+kb.append(["~Mortal(Socrates)"])
+
+print("Knowledge Base:")
+for clause in kb:
+    print(clause)
+
+print("\nApplying Resolution and Unification...\n")
+
+# Resolve Human(Socrates) with ~Human(x)
+substitution = unify("x", "Socrates", {})
+
+if substitution:
+    clause1 = apply_substitution(kb[0], substitution)
+    print("Unification Substitution:", substitution)
+
+    result = resolve(clause1, kb[1])
+    print("Resolvent 1:", result)
+
+    # Resolve Mortal(Socrates) with ~Mortal(Socrates)
+    final_result = resolve(result, kb[2])
+
+    print("Resolvent 2:", final_result)
+
+    if final_result == []:
+        print("\nEmpty Clause Derived.")
+        print("The theorem is PROVED using Resolution.")
+    else:
+        print("\nThe theorem could not be proved.")
+else:
+    print("Unification Failed.")
