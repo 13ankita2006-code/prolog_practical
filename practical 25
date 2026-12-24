@@ -1,0 +1,42 @@
+
+# Experiment 25
+# Naive Bayes Classifier using Scikit-learn
+
+from sklearn.naive_bayes import GaussianNB
+
+# Small dataset
+# Features: Temperature, Humidity
+X = [
+    [30, 40],
+    [32, 35],
+    [28, 45],
+    [20, 80],
+    [22, 85],
+    [18, 90]
+]
+
+# Class labels
+y = ["Sunny", "Sunny", "Sunny",
+     "Rainy", "Rainy", "Rainy"]
+
+# Create and train the classifier
+model = GaussianNB()
+model.fit(X, y)
+
+# Input observations
+temperature = float(input("Enter temperature: "))
+humidity = float(input("Enter humidity: "))
+
+# Predict weather
+prediction = model.predict([[temperature, humidity]])
+
+# Calculate class probabilities
+probabilities = model.predict_proba([[temperature, humidity]])
+
+# Display results
+print("\nClass Probabilities:")
+
+for weather, probability in zip(model.classes_, probabilities[0]):
+    print(weather, ":", round(probability * 100, 2), "%")
+
+print("\nPredicted Weather:", prediction[0])
