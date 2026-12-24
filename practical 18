@@ -1,0 +1,39 @@
+
+# Experiment 18
+# Rule-Based Expert System for Car Fault Diagnosis
+
+print("CAR FAULT DIAGNOSIS EXPERT SYSTEM")
+print("---------------------------------")
+
+# Collect symptoms from user
+start = input("Does the car start? (yes/no): ").lower()
+lights = input("Are headlights dim? (yes/no): ").lower()
+fuel = input("Is fuel empty? (yes/no): ").lower()
+overheat = input("Is the engine overheating? (yes/no): ").lower()
+click = input("Is there a clicking sound while starting? (yes/no): ").lower()
+
+# Apply IF-THEN production rules
+print("\nDiagnosis:")
+
+if start == "no" and lights == "yes":
+    print("Rule 1: Battery may be weak.")
+    print("Solution: Check or recharge the battery.")
+
+elif start == "no" and fuel == "yes":
+    print("Rule 2: Fuel tank is empty.")
+    print("Solution: Refill the fuel tank.")
+
+elif start == "no" and click == "yes":
+    print("Rule 3: Battery or starter may be faulty.")
+    print("Solution: Check battery connections and starter.")
+
+elif overheat == "yes":
+    print("Rule 4: Engine is overheating.")
+    print("Solution: Check coolant and cooling system.")
+
+elif start == "yes" and overheat == "no":
+    print("Rule 5: No major fault detected from given symptoms.")
+
+else:
+    print("No matching rule found.")
+    print("Consult a qualified mechanic.")
