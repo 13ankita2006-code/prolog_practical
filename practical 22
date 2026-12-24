@@ -1,0 +1,60 @@
+
+# Experiment 22
+# Weather Prediction using Bayesian Reasoning
+
+# Sample weather dataset
+data = [
+    ("Hot", "Low", "Sunny"),
+    ("Hot", "High", "Cloudy"),
+    ("Warm", "High", "Rainy"),
+    ("Warm", "High", "Rainy"),
+    ("Cool", "High", "Rainy"),
+    ("Cool", "Low", "Cloudy"),
+    ("Warm", "Low", "Sunny"),
+    ("Hot", "Low", "Sunny"),
+    ("Cool", "High", "Cloudy"),
+    ("Warm", "Low", "Sunny")
+]
+
+# Input observations
+temperature = input("Enter temperature (Hot/Warm/Cool): ").capitalize()
+humidity = input("Enter humidity (High/Low): ").capitalize()
+
+weather_conditions = ["Sunny", "Rainy", "Cloudy"]
+
+# Calculate probabilities using Naive Bayes
+total = len(data)
+results = {}
+
+for weather in weather_conditions:
+
+    # Prior probability
+    count_weather = sum(1 for row in data if row[2] == weather)
+    prior = count_weather / total
+
+    # Conditional probabilities with Laplace smoothing
+    temp_count = sum(1 for row in data
+                     if row[0] == temperature and row[2] == weather)
+
+    humidity_count = sum(1 for row in data
+                         if row[1] == humidity and row[2] == weather)
+
+    p_temp = (temp_count + 1) / (count_weather + 3)
+    p_humidity = (humidity_count + 1) / (count_weather + 2)
+
+    # Posterior probability score
+    results[weather] = prior * p_temp * p_humidity
+
+# Normalize probabilities
+total_score = sum(results.values())
+
+print("\nWeather Probabilities:")
+
+for weather, score in results.items():
+    probability = score / total_score
+    print(weather, ":", round(probability * 100, 2), "%")
+
+# Predict the most probable weather
+prediction = max(results, key=results.get)
+
+print("\nPredicted Weather:", prediction)
