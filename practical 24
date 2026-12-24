@@ -1,0 +1,79 @@
+
+# Experiment 24
+# Alpha-Beta Pruning vs Min-Max Search
+
+import math
+
+# Sample game tree
+tree = [
+    [3, 5, 6],
+    [9, 1, 2],
+    [0, -1, 4]
+]
+
+# Plain Min-Max
+def minimax(node, maximizing):
+    global count_minimax
+    count_minimax += 1
+
+    if isinstance(node, int):
+        return node
+
+    if maximizing:
+        return max(minimax(child, False) for child in node)
+    else:
+        return min(minimax(child, True) for child in node)
+
+# Alpha-Beta Pruning
+def alphabeta(node, maximizing, alpha, beta):
+    global count_ab
+    count_ab += 1
+
+    if isinstance(node, int):
+        return node
+
+    if maximizing:
+        best = -math.inf
+
+        for child in node:
+            best = max(best, alphabeta(
+                child, False, alpha, beta
+            ))
+
+            alpha = max(alpha, best)
+
+            if alpha >= beta:
+                break
+
+        return best
+
+    else:
+        best = math.inf
+
+        for child in node:
+            best = min(best, alphabeta(
+                child, True, alpha, beta
+            ))
+
+            beta = min(beta, best)
+
+            if alpha >= beta:
+                break
+
+        return best
+
+# Compare both algorithms
+count_minimax = 0
+result1 = minimax(tree, True)
+
+count_ab = 0
+result2 = alphabeta(tree, True, -math.inf, math.inf)
+
+print("Min-Max Result:", result1)
+print("Min-Max Nodes Visited:", count_minimax)
+
+print("\nAlpha-Beta Result:", result2)
+print("Alpha-Beta Nodes Visited:", count_ab)
+
+print("\nEfficiency Improved:",
+      count_minimax - count_ab, "nodes pruned")
