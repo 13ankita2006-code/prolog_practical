@@ -1,0 +1,72 @@
+
+# Experiment 20
+# Bayesian Network: Burglary-Alarm Problem
+
+from itertools import product
+
+# Prior probabilities
+P_B = 0.001       # Burglary
+P_E = 0.002       # Earthquake
+
+# Conditional Probability Tables
+P_A = {
+    (True, True): 0.95,
+    (True, False): 0.94,
+    (False, True): 0.29,
+    (False, False): 0.001
+}
+
+P_J_A = {True: 0.90, False: 0.05}
+P_M_A = {True: 0.70, False: 0.01}
+
+# Probability of Alarm
+def alarm_prob(b, e, a):
+    p = P_A[(b, e)]
+    return p if a else 1 - p
+
+# Probability of John Calling
+def john_prob(j, a):
+    p = P_J_A[a]
+    return p if j else 1 - p
+
+# Probability of Mary Calling
+def mary_prob(m, a):
+    p = P_M_A[a]
+    return p if m else 1 - p
+
+# Calculate Joint Probability
+def joint_probability(b, e, a, j, m):
+    pb = P_B if b else 1 - P_B
+    pe = P_E if e else 1 - P_E
+
+    return (pb * pe * alarm_prob(b, e, a)
+            * john_prob(j, a)
+            * mary_prob(m, a))
+
+# Example joint probability
+joint = joint_probability(
+    True, False, True, True, True
+)
+
+print("Joint Probability:")
+print("P(B, not E, A, J, M) =", round(joint, 8))
+
+# Calculate Posterior P(Burglary | John, Mary call)
+numerator = 0
+denominator = 0
+
+for b, e, a in product([True, False], repeat=3):
+
+    p = joint_probability(b, e, a, True, True)
+    denominator += p
+
+    if b:
+        numerator += p
+
+posterior = numerator / denominator
+
+print("\nPosterior Probability:")
+print("P(Burglary | John calls, Mary calls) =",
+      round(posterior, 4))
+
+print("Burglary Probability =", round(posterior * 100, 2), "%")
