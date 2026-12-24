@@ -1,0 +1,31 @@
+
+# Experiment 17
+# Legal Eligibility Checker using Rule-Based Reasoning
+
+def check_eligibility(age):
+
+    # Rule 1: Voting Eligibility
+    if age >= 18:
+        print("Eligible for Voting")
+    else:
+        print("Not Eligible for Voting")
+
+    # Rule 2: Driving Eligibility
+    if age >= 18:
+        print("Eligible for Driving (Private Car)")
+    else:
+        print("Not Eligible for Driving (Private Car)")
+
+    # Rule 3: Employment Eligibility
+    if age >= 18:
+        print("Eligible for General Adult Employment")
+    else:
+        print("Not Eligible for General Adult Employment")
+
+
+# Input from user
+age = int(input("Enter your age: "))
+
+# Apply Rule-Based Reasoning
+print("\nEligibility Results:")
+check_eligibility(age)
