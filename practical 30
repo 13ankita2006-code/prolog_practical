@@ -1,0 +1,43 @@
+
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+# Sample applicant data
+# Income, Credit Score, Existing Loan (1 = Yes, 0 = No)
+
+X = [
+    [40000, 750, 0],
+    [25000, 650, 1],
+    [50000, 800, 0],
+    [35000, 720, 0],
+    [20000, 600, 1],
+    [45000, 680, 1],
+    [30000, 710, 0],
+    [28000, 690, 0]
+]
+
+# Actual loan approval results
+y_actual = [1, 0, 1, 1, 0, 0, 1, 0]
+
+# Rule-based classification
+y_pred = []
+
+for income, credit_score, existing_loan in X:
+
+    if income >= 30000 and credit_score >= 700 and existing_loan == 0:
+        y_pred.append(1)  # Approved
+    else:
+        y_pred.append(0)  # Rejected
+
+# Evaluate classifier
+precision = precision_score(y_actual, y_pred)
+recall = recall_score(y_actual, y_pred)
+f1 = f1_score(y_actual, y_pred)
+
+print("Loan Approval Classification")
+print("Actual Results :", y_actual)
+print("Predicted Results :", y_pred)
+
+print("\nEvaluation Metrics")
+print("Precision :", round(precision, 2))
+print("Recall    :", round(recall, 2))
+print("F1-Score  :", round(f1, 2))
