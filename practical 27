@@ -1,0 +1,19 @@
+
+# Student Exam Performance Prediction
+
+attendance = float(input("Enter attendance percentage: "))
+internal_marks = float(input("Enter internal assessment marks (out of 100): "))
+
+if attendance >= 75 and internal_marks >= 40:
+    result = "Pass"
+
+elif attendance >= 60 and internal_marks >= 30:
+    result = "Need Improvement"
+
+else:
+    result = "Fail"
+
+print("\nStudent Performance Prediction")
+print("Attendance:", attendance, "%")
+print("Internal Marks:", internal_marks)
+print("Predicted Result:", result)
